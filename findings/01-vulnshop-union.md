@@ -124,18 +124,22 @@ The schema also exposed `credit_card` and `api_token` columns. These are noted a
 | High | Stop storing raw card numbers in the application database |
 
 
-**Evidence:**
-![Error-based confirmation revealing query structure](../images/01-vulnshop/error-disclosure.png)
-**Evidence (ORDER BY 13 is clean):**
-![ORDER BY 13 clean](../images/01-vulnshop/column-count-13.png)
+## Evidence
 
-**Evidence (ORDER BY 14 throws an error):**
-![ORDER BY 14 error](../images/01-vulnshop/column-count-14-error.png)
-**Evidence:**
-![Finding the reflection point in the breadcrumb](../images/01-vulnshop/reflection-point.png)
-**Evidence:**
-![Database name 'vulnshop' rendering in the title](../images/01-vulnshop/database-name.png)
-**Evidence of extraction (hashes redacted):**
-![Extracting all user records via GROUP_CONCAT](../images/01-vulnshop/data-extraction.png)
+### 1. Error-based confirmation
+![Error-based confirmation revealing query structure](../evidence/01-vulnshop-union/error-disclosure.png)
+
+### 2. Column count discovery (13 columns)
+![ORDER BY 13 clean](../evidence/01-vulnshop-union/column-count-13.png)
+![ORDER BY 14 error](../evidence/01-vulnshop-union/column-count-14-error.png)
+
+### 3. Reflection Point
+![Finding the reflection point in the breadcrumb](../evidence/01-vulnshop-union/reflection-point.png)
+
+### 4. Database name extraction
+![Database name 'vulnshop' rendering in the title](../evidence/01-vulnshop-union/database-name.png)
+
+### 5. Data Extraction (Redacted)
+![Extracting all user records via GROUP_CONCAT](../evidence/01-vulnshop-union/data-extraction.png)
 ---
 *Disclosed in a local lab environment. No production systems or real user data were involved.*
