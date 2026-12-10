@@ -7,7 +7,7 @@
 
 ## Summary
 
-While the `id` parameter is vulnerable to UNION-based extraction (see [Finding 01](../vulnshop-sqli-writeup)), a realistic attacker must also be able to extract data when the application does **not** reflect query results directly on the page. This finding demonstrates two distinct blind extraction techniques on the same parameter: **Boolean-based blind** and **Time-based blind**.
+While the `id` parameter is vulnerable to UNION-based extraction (see [Finding 01](01-vulnshop-union.md)), a realistic attacker must also be able to extract data when the application does **not** reflect query results directly on the page. This finding demonstrates two distinct blind extraction techniques on the same parameter: **Boolean-based blind** and **Time-based blind**.
 
 This proves the vulnerability is exploitable even if the application's output rendering changes or error messages are suppressed.
 
@@ -22,10 +22,14 @@ Blind boolean injection relies on asking the database a True/False question and 
 ```
 **Result:** Page rendered product #2 normally. (**TRUE** condition)
 
+![Boolean TRUE condition — product rendering normally](../evidence/02-vulnshop-blind/boolean-true.png)
+
 ```sql
 ?id=2 AND 1=2
 ```
 **Result:** Page returned an empty state / "Product not found". (**FALSE** condition)
+
+![Boolean FALSE condition — empty state returned](../evidence/02-vulnshop-blind/boolean-false.png)
 
 **What this proves:** The database evaluates the appended logic. Because TRUE matches the baseline and FALSE breaks it, this gives a reliable oracle for extracting data one character at a time.
 
@@ -54,6 +58,8 @@ Time-based injection is the fallback for when an application returns the identic
 ```
 **Result:** Request hung for ~5 seconds before the page loaded.
 
+![Time-based delay — ~5 second response time confirming conditional SLEEP](../evidence/02-vulnshop-blind/time-delay.png)
+
 ```sql
 ?id=2 AND IF(1=2, SLEEP(5), 0)
 ```
@@ -73,18 +79,6 @@ Time-based injection is the fallback for when an application returns the identic
 | **Critical** | Parameterized queries / prepared statements — closes the entire vulnerability class (blind or not) |
 | High | Suppress raw SQL errors in production (prevents initial error-based discovery) |
 | Medium | Rate limiting or WAF rules to detect and block anomalous conditional logic (`SLEEP()`, repeated `SUBSTRING` checks) |
-
-
-## Evidence
-
-### 1. Boolean-Based Blind (TRUE condition)
-![Boolean TRUE condition](../evidence/02-vulnshop-blind/boolean-true.png)
-
-### 2. Boolean-Based Blind (FALSE condition)
-![Boolean FALSE condition](../evidence/02-vulnshop-blind/boolean-false.png)
-
-### 3. Time-Based Blind (SLEEP delay)
-![Time-based delay](../evidence/02-vulnshop-blind/time-delay.png)
 
 ---
 *Disclosed in a local lab environment. No production systems or real user data were involved.*
