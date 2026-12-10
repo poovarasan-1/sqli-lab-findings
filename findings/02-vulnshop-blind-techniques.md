@@ -74,5 +74,17 @@ Time-based injection is the fallback for when an application returns the identic
 | High | Suppress raw SQL errors in production (prevents initial error-based discovery) |
 | Medium | Rate limiting or WAF rules to detect and block anomalous conditional logic (`SLEEP()`, repeated `SUBSTRING` checks) |
 
+
+## Evidence
+
+### 1. Boolean-Based Blind (TRUE condition)
+![Boolean TRUE condition](../evidence/02-vulnshop-blind/boolean-true.png)
+
+### 2. Boolean-Based Blind (FALSE condition)
+![Boolean FALSE condition](../evidence/02-vulnshop-blind/boolean-false.png)
+
+### 3. Time-Based Blind (SLEEP delay)
+![Time-based delay](../evidence/02-vulnshop-blind/time-delay.png)
+
 ---
 *Disclosed in a local lab environment. No production systems or real user data were involved.*
