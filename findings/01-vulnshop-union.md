@@ -123,5 +123,19 @@ The schema also exposed `credit_card` and `api_token` columns. These are noted a
 | High | Move password hashing to a salted, slow algorithm (bcrypt/argon2) |
 | High | Stop storing raw card numbers in the application database |
 
+
+**Evidence:**
+![Error-based confirmation revealing query structure](../images/01-vulnshop/error-disclosure.png)
+**Evidence (ORDER BY 13 is clean):**
+![ORDER BY 13 clean](../images/01-vulnshop/column-count-13.png)
+
+**Evidence (ORDER BY 14 throws an error):**
+![ORDER BY 14 error](../images/01-vulnshop/column-count-14-error.png)
+**Evidence:**
+![Finding the reflection point in the breadcrumb](../images/01-vulnshop/reflection-point.png)
+**Evidence:**
+![Database name 'vulnshop' rendering in the title](../images/01-vulnshop/database-name.png)
+**Evidence of extraction (hashes redacted):**
+![Extracting all user records via GROUP_CONCAT](../images/01-vulnshop/data-extraction.png)
 ---
 *Disclosed in a local lab environment. No production systems or real user data were involved.*
