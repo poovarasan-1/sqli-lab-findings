@@ -113,7 +113,7 @@ GET /accounts/search?q=x%27%20OR%201=1--+
 
 The result: every account row returned, rendered directly into the page.
 
-![OR-based payload returning every account row in the table](../evidence/05-novatrust-like-clause/03-full-dump-or1equals1.png)
+![OR-based payload returning every account row in the table](../evidence/05-novatrust-like-clause/03-full-dump-or1equals.png)
 
 Eleven rows came back — real customer accounts (Alice Chen, Robert Martinez, Carol Singh, David Okafor, Eva Lindström, Julie Morgan), and two accounts that don't belong in a customer search result at all: an "Internal Audit Team" account holding $1,000,000, and an unlabeled `noname` account. Those two are worth flagging separately — this endpoint exposes internal/operational account records to any authenticated customer, not just other customers' financial data.
 
