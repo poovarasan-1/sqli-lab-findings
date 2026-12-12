@@ -29,7 +29,7 @@ I tested the `/login` endpoint of the NovaCart Academy Store training applicatio
    ```
    Base64-decoding the first segment of this token (the portion between the start and the first `.`) yields `{"role":"student","user_id":2,"username":"alice"}` — confirming that, under a normal login, the cookie's `user_id`, `username`, and `role` fields correctly reflect the authenticated account (`alice`, `user_id=2`, role `student`). This serves as the baseline for comparison against the bypass below. (Note: this is a correct-credential login, not a failed-login attempt — no wrong-password attempt was captured; see Limitations.)
 
-   `![Baseline login as alice — 302 response with decoded session cookie](../evidence/08-novacart-auth-bypass/01-baseline-login-alice.png)`
+   ![Baseline login as alice — 302 response with decoded session cookie](../evidence/08-novacart-auth-bypass/01-baseline-login-alice.png)
 
 2. Sent the following request to `/login`:
    ```
@@ -47,7 +47,7 @@ I tested the `/login` endpoint of the NovaCart Academy Store training applicatio
    ```
    This is in clear contrast to the baseline in step 1: the submitted username was `alice`, but the resulting cookie is `user_id=1` (not `user_id=2`), and the payload format differs from the plain-JSON baseline token (this one is prefixed with a `.`, indicating a compressed/longer payload). I re-sent this same payload a second time at a later point and got the same result (`302 FOUND`, fresh `user_id=1` cookie, new timestamp) — confirming the bypass is repeatable, not a one-off.
 
-   `![SQLi payload sent to /login — 302 response issuing user_id=1 cookie](../evidence/08-novacart-auth-bypass/02-sqli-bypass-request.png)`
+   ![SQLi payload sent to /login — 302 response issuing user_id=1 cookie](../evidence/08-novacart-auth-bypass/02-sqli-bypass-request.png)
 
 3. Followed the redirect to `GET /` using the new cookies. The response body's account-menu section rendered `<a href="/profile">admin</a>` — contrasted with the baseline in step 1, where the authenticated account was `alice`.
 
@@ -58,7 +58,7 @@ I tested the `/login` endpoint of the NovaCart Academy Store training applicatio
    ```
    This corresponds to `user_id=1`, username `admin`, role `admin`.
 
-   `![/profile response confirming admin · admin identity](../evidence/08-novacart-auth-bypass/03-profile-admin-identity.png)`
+   ![/profile response confirming admin · admin identity](../evidence/08-novacart-auth-bypass/03-profile-admin-identity.png)
 
 5. Sent `GET /admin` with the full, correctly-valued session cookie from step 2. Received a `200 OK` response containing:
    ```
@@ -67,12 +67,12 @@ I tested the `/login` endpoint of the NovaCart Academy Store training applicatio
    ```
    with links to `/admin/users`, `/admin/orders`, `/admin/second-order-report`, and `/logs`.
 
-   `![/admin dashboard reached via bypassed session](../evidence/08-novacart-auth-bypass/04-admin-dashboard-access.png)`
+   ![/admin dashboard reached via bypassed session](../evidence/08-novacart-auth-bypass/04-admin-dashboard-access.png)
 
 6. Sent `GET /admin/second-order-report?user_id=1` and `GET /admin/second-order-report?user_id=3`. Each returned a `200 OK` response showing a report filtered by that user's stored `preferred_category` (`electronics` for user 1, `clothing` for user 3). The endpoint returns per-user data by `user_id` when queried from the admin session, confirmed for these two IDs. **Note:** the `user_id=1` response body was truncated in capture — only two full product rows and a partial third row are present in evidence. `user_id=2` was not tested.
 
-   `![second-order-report for user_id=1 — electronics category](../evidence/08-novacart-auth-bypass/05-second-order-report-user1.png)`
-   `![second-order-report for user_id=3 — clothing category](../evidence/08-novacart-auth-bypass/06-second-order-report-user3.png)`
+   ![second-order-report for user_id=1 — electronics category](../evidence/08-novacart-auth-bypass/05-second-order-report-user1.png)
+   ![second-order-report for user_id=3 — clothing category](../evidence/08-novacart-auth-bypass/06-second-order-report-user3.png)
 
 7. Sent `GET /admin/users`. Received a `200 OK` response with a full user directory, exposing all three accounts in the system with role, display name, and preferred category:
 
@@ -82,7 +82,7 @@ I tested the `/login` endpoint of the NovaCart Academy Store training applicatio
    | 2 | alice | student | (empty) | (empty) |
    | 3 | bob | student | Bob Smith | clothing |
 
-   `![/admin/users directory — all three accounts exposed](../evidence/08-novacart-auth-bypass/07-admin-users-directory.png)`
+   ![/admin/users directory — all three accounts exposed](../evidence/08-novacart-auth-bypass/07-admin-users-directory.png)
 
 ---
 
