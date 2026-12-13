@@ -4,7 +4,7 @@
 **Entry Point:** `POST /profile` (`preferred_category` field)
 **Trigger Point:** `GET /admin/second-order-report?user_id={id}`
 **CWE:** CWE-89 (SQL Injection)
-**CVSS 3.1:** 7.5 — `AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N`
+**CVSS 3.1:** 6.5 — `AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N``
 **Adjacent finding:** Broken Access Control (CWE-284) — the admin report page is reachable by any authenticated user, independent of the injection (see Chapter 02)
 
 *(Scored as confidentiality-only. The extracted credentials would, if valid, grant access to other accounts — but that follow-on access was not independently demonstrated in this engagement, so the score is not increased on the assumption alone.)*
